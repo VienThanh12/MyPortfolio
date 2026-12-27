@@ -5,22 +5,26 @@ import Link from "next/link";
 import { FaBars, FaTimes } from "react-icons/fa";
 import LightDarkButton from "../LightDarkButton";
 import { usePathname } from "next/navigation";
+import { PROFILE } from "@/app/props";
+import { garamond } from "@/app/font";
+
+const navLinks = [
+  { name: "Home", href: "/#top" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Certificates", href: "/certificates" },
+  { name: "Contact", href: "/contact" },
+];
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  // The hero already shows the name at the top of the home page
+  const showName = pathname !== "/" || isScrolled;
 
-  // Handle scroll to change Navbar background
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 200);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -30,84 +34,48 @@ const Navbar = () => {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Toggle mobile menu
-  const toggleMenu = () => setMenuOpen(!menuOpen);
-
-  // Define navigation links
-  const navLinks = [
-    { name: "Home", href: "/#navbar" },
-    { name: "Projects", href: "/#projects" },
-    { name: "Certificates", href: "/photos" },
-    { name: "Contact", href: "/contact" },
-  ];
+  const links = navLinks.map(({ name, href }) => {
+    const active = pathname === href || (href === "/#top" && pathname === "/");
+    return (
+      <Link
+        key={name}
+        href={href}
+        onClick={() => setMenuOpen(false)}
+        className={`py-2 transition-colors hover:text-accent ${active ? "font-bold text-accent" : ""}`}
+      >
+        {name}
+      </Link>
+    );
+  });
 
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-colors duration-300 ${
-        isScrolled ? "bg-white dark:bg-slate-900 shadow-md" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-screen-xl mx-auto flex items-center justify-between px-4 py-3 md:py-4">
-        {/* Logo / Brand Name */}
-        <Link href="/#navbar">
-      
+    <header className="sticky top-0 z-50 border-b border-line bg-page">
+      <div className="mx-auto flex h-16 max-w-6xl items-center px-6">
+        <Link
+          href="/#top"
+          className={`mr-auto text-2xl font-semibold ${garamond.className} ${showName ? "" : "invisible"}`}
+        >
+          {PROFILE.name}
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex space-x-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={`text-2xl font-bold ${
-                (link.href === "/#navbar" && pathname === "/") ||
-                pathname === link.href
-                  ? "text-amber-500 dark:text-amber-400"
-                  : "text-gray-800 dark:text-gray-100 hover:text-amber-500 dark:hover:text-amber-400"
-              } transition-colors`}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
+        <nav className="mr-6 hidden gap-8 md:flex">{links}</nav>
 
-        {/* Actions: Dark Mode Toggle & Mobile Menu Button */}
-        <div className="flex items-center space-x-4">
-          <LightDarkButton />
-          {/* Mobile Menu Button */}
-          <button
-            onClick={toggleMenu}
-            className="lg:hidden text-gray-800 dark:text-gray-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-          </button>
-        </div>
+        <LightDarkButton />
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="-mr-2 flex h-10 w-10 items-center justify-center md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <FaTimes size={22} /> : <FaBars size={22} />}
+        </button>
       </div>
 
-      {/* Mobile Navigation Overlay */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm flex justify-end">
-          <div className="w-3/4 bg-white dark:bg-slate-800 h-full p-6 transition-transform duration-300 ease-in-out">
-            <nav className="flex flex-col space-y-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-xl font-medium ${
-                    (link.href === "/#navbar" && pathname === "/") ||
-                    pathname === link.href
-                      ? "text-indigo-600 dark:text-indigo-400"
-                      : "text-gray-800 dark:text-gray-100 hover:text-indigo-600 dark:hover:text-indigo-400"
-                  } transition-colors`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
+        <nav className="absolute inset-x-0 top-full flex flex-col border-b border-line bg-page px-6 py-4 text-lg shadow-lg md:hidden">
+          {links}
+        </nav>
       )}
     </header>
   );

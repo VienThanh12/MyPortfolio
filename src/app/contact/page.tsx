@@ -1,43 +1,32 @@
-import SocialNetwork, { SocialNetworkIcons } from '@/components/SocialNetwork';
+import type { Metadata } from 'next';
+import { SocialNetworkIcons } from '@/components/SocialNetwork';
 import { garamond } from '../font';
+import { PROFILE } from '../props';
+
+export const metadata: Metadata = { title: 'Contact' };
 
 const Contact = () => {
   return (
-    <div className="flex justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-md p-8">
-        <h1
-          className={
-            'text-4xl sm:text-5xl md:text-6xl mb-4 font-bold dark:text-white ' +
-            garamond.className
-          }
-        >
-          Contact
-        </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-gray-700 dark:text-gray-300 mb-2">
-          Let’s work together or just connect!
-        </p>
-        <hr className="border-gray-300 dark:border-gray-700 mb-6" />
-
-        <p className="mb-4 text-sm sm:text-base lg:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+    <div className="mx-auto max-w-6xl px-6 py-14 lg:py-20">
+      <h1 className={`text-5xl font-semibold lg:text-6xl ${garamond.className}`}>Contact</h1>
+      <div className="mt-6 max-w-[42rem] space-y-5 text-lg leading-relaxed">
+        <p className="text-xl font-bold">Let’s work together or just connect!</p>
+        <p>
           Have a project in mind, or just want to say hi? Feel free to reach out. I’m always open to
           new opportunities, collaborations, or simply connecting with like-minded professionals.
         </p>
-
-        <p className="mb-6 text-sm sm:text-base lg:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+        <p>
           You can drop me an email at{' '}
           <a
-            className="underline font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200"
-            href="mailto:Vien.Ha@nokia.com"
+            className="font-bold text-accent underline underline-offset-4"
+            href={`mailto:${PROFILE.email}`}
           >
-            Vien.Ha@nokia.com
+            {PROFILE.email}
           </a>
           , or find me on my social channels below. I’ll do my best to get back to you as soon as
           possible!
         </p>
-
-        <div className="flex justify-center mt-8">
-          <SocialNetworkIcons size={28} isResponsive />
-        </div>
+        <SocialNetworkIcons />
       </div>
     </div>
   );

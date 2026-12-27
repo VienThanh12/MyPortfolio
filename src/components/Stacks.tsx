@@ -1,18 +1,15 @@
-import { techStacks } from '@/app/props';
+import { skillGroups } from '@/app/props';
 
-const Stacks = (props: { className?: string }) => {
-  const { className = '' } = props;
+const Stacks = () => {
   return (
-    <div className={`tech-stacks flex flex-wrap gap-2 ${className}`}>
-      {techStacks.map((item, idx) => (
-        <div
-          key={idx}
-          className="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-200 transition-transform duration-300 hover:scale-105 hover:bg-gray-300 dark:hover:bg-slate-600 cursor-pointer"
-        >
-          {item}
+    <dl className="divide-y divide-line">
+      {skillGroups.map(({ name, items }) => (
+        <div key={name} className="py-4 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-x-6">
+          <dt className="font-bold">{name}</dt>
+          <dd className="mt-1 leading-relaxed sm:mt-0">{items.join(', ')}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 };
 
