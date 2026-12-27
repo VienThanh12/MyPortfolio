@@ -2,19 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Site colours as R G B. Change these two blocks (light, then dark) to recolour the whole site. */
+:root {
+  color-scheme: light;
+  --band: 243 243 243; /* hero, contact and footer background */
+  --on-band: 17 17 17; /* text and buttons on the band */
+  --accent: 17 17 17; /* links and small marks */
+  --page: 255 255 255;
+  --surface: 246 246 246;
+  --ink: 17 17 17;
+  --muted: 90 90 90;
+  --line: 221 221 221;
+}
+
+.dark {
+  color-scheme: dark;
+  --band: 28 28 28;
+  --on-band: 255 255 255;
+  --accent: 255 255 255;
+  --page: 16 16 16;
+  --surface: 28 28 28;
+  --ink: 237 237 237;
+  --muted: 165 165 165;
+  --line: 52 52 52;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 main {
   min-height: calc(100vh - 96px);
-}
-
-.dark .highlight-white {
-  box-shadow: inset 0 1px 0 0 #ffffff1a;
 }

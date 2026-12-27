@@ -2,166 +2,142 @@ export type SocialNetworkType = 'linkedin' | 'github';
 export interface ExperienceItem {
   time: string;
   company: string;
-  companyURL?: string;
-  location: string;
+  companyURL: string;
   title: string;
-  startDate: string;
-  endData?: string;
-  companyLogo?: string;
-  content: {
-    intro: string;
-    list: string[];
-    stack?: string[];
-  };
-  link?: {
-    url: string;
-    text: string;
-  }[];
+  list: string[];
+  stack?: string[];
 }
 
+export const PROFILE = {
+  name: 'Vien Ha',
+  headline: 'AI Engineer at Huawei, working on agentic AI and AI safety',
+  location: 'Helsinki, Finland',
+  email: 'vienha.work@gmail.com',
+  about: [
+    'I make LLM-powered and agentic systems safer and more reliable in the HarmonyOS ecosystem. Before that, I spent two and a half years at Nokia, where I built agentic and generative AI tools, including one adopted by 1,000+ engineers.',
+    'I enjoy turning AI research into production-ready systems.',
+  ],
+};
+
 export const SOCIAL_NETWORK_LINKS: Record<SocialNetworkType, string> = {
-  linkedin: 'https://www.linkedin.com/in/vien-ha-bb5391264/',
+  linkedin: 'https://www.linkedin.com/in/vienha',
   github: 'https://github.com/VienThanh12',
 };
 
-export const techStacks: string[] = [
-  'React.js',
-  'Material UI',
-  'Redux',
-  'React Bootstrap',
-  'SQL',
-  'Containerization',
-  'Microsoft Azure', 
-  'Kubernetes (k8s)',
-  'AWS',
-  'E2E Testing (Cypress)',
-  'Integration, unit testing (Jest)',
-  'Git/Gitlab',
-  'C/C++',
-  'Next.js',
-  'Node.js',
-  'Python',
-  'C#',
-  'Ant Design',
-  'Google Cloud Platform',
-  'Tailwind CSS',
-  'Typescript',
-  'Javascript',
-  'HTML',
-  'CSS',
-  'Postman',
+export const skillGroups: { name: string; items: string[] }[] = [
+  {
+    name: 'AI',
+    items: [
+      'LLMs',
+      'RAG',
+      'AI agents',
+      'multi-agent orchestration',
+      'MCP',
+      'OpenAI Agents SDK',
+      'LangGraph',
+      'function calling',
+      'AI safety',
+    ],
+  },
+  { name: 'Languages', items: ['Python', 'TypeScript', 'C/C++', 'Rust'] },
+  { name: 'Web', items: ['FastAPI', 'Node.js', 'React', 'Next.js'] },
+  { name: 'Infrastructure', items: ['Docker', 'Kubernetes', 'CI/CD', 'Prometheus', 'Grafana'] },
+  { name: 'Data', items: ['Vector databases', 'PostgreSQL', 'MongoDB', 'Redis'] },
 ];
 
 export const experienceProps: ExperienceItem[] = [
   {
-    time: 'May 2024 - Present',
-    startDate: '2024-5-20',
-    company: 'Nokia Corporation',
-    companyURL: 'https://www.nokia.com',
-    location: 'Full-time | Espoo, Finland',
-    title: 'Software Engineer Intern',
-    companyLogo: '/nokia_logo_2.jpeg',
-    content: {
-      intro:
-        'The Advanced Technology and Incubation Group (ATI) at Nokia drives the exploration and prototyping of innovative approaches and design concepts for future networking technologies. Collaborating closely with CNS and Nokia as a whole, ATI focuses on technology incubation and engagement, fostering a "Build the Future Now" mindset. Our work not only includes evaluating and demonstrating advanced technologies but also nurturing skills in presentation, communication, and leadership among our trainees. Insights from our initiatives guide technology recommendations, standardization, patents, and iterative concept development.        ',
-      list: [
-        'Aligned with this mission, I am dedicated to developing GenAI recipes and architectures to support them, sharing these with R&D to accelerate generative AI capabilities.',
-        'This initiative aims to strengthen our collective intelligence and ability to better serve customer needs.',
-      ],
-      stack: [
-        'React',
-        'Javascript',
-        'Python',
-        'Large Languae Model',
-        'Docker',
-        'Ubuntu (WSL 2)', 
-        'Postman / Bruno',
-        'Notion',
-        'Figma',
-        'Microsoft Office',
-        'Microsoft Teams',
-        'Rest API',
-        'Git/Gitlab',
-        'AI Agents',
-        'MCP Server'
-      ],
-    },
-    
+    time: 'Nov 2026 - Present',
+    company: 'Huawei',
+    companyURL: 'https://www.huawei.com',
+    title: 'AI Engineer',
+    list: ['Work on agentic AI alignment, LLM safety and content safety for HarmonyOS'],
   },
   {
-    time: 'May 2023 - May 2024',
-    startDate: '2023-05-01',
-    company: 'Lockness Limited',
-    companyURL: 'https://www.linkedin.com/company/lockness-limited/posts/?feedView=all',
-    location: 'Remote | Viet Nam',
-    title: 'Software Engineer',
-    companyLogo: '/Lockness_Limited.jpeg',
-    content: {
-      intro: "Decentralized Lableling Platform",
-      list: [
-        'We’re developing a platform dedicated to decentralized data labeling, designed to transform data for the future of machine learning.',
-        'Implemented features using modern web technologies and optimized system performance.',
-        'Worked on both pre-silicon software development and active silicon bring-up phases.',
-      ],
-      stack: [
-        'Python',
-        'FastAPI',
-        'Redis',
-        'RabbitMQ',
-        'MySQL',
-        'Yolo',
-      ],
-    },
+    time: 'May 2024 - Nov 2026',
+    company: 'Nokia',
+    companyURL: 'https://www.nokia.com',
+    title: 'AI Engineer',
+    list: [
+      'Co-developed AI4Code, an agentic knowledge-transfer tool adopted by 1,000+ engineers',
+      'Owned the frontend of Nokia AgentOS, an agent runtime adopted by 20+ internal teams; also contributed to backend and containerization',
+      'Built and maintained MCP servers for AI-driven workflows',
+      'Took code ownership of a 5G RAN control plane feature and delivered it on time',
+      'Delivered 10+ AI and automation initiatives and reusable GenAI architectures for R&D',
+      'Kept two production systems running through monitoring and fast issue resolution',
+    ],
+    stack: ['Large Language Models', 'AI agents', 'MCP', 'Python', 'React', 'Docker'],
   },
 ];
 
 export interface ProjectItem {
   title: string;
   description: string;
-  stack: string[];
-  url: string;
-  image: string;
+  part?: string; // what I did in a team project
+  label?: string;
+  stack?: string[];
+  url?: string;
+  image?: string;
 }
 
 export const personalProjects: ProjectItem[] = [
   {
-    title: "Vien Ha's Portfolio",
+    title: 'Flow Optimizer',
     description:
-      'Personal portfolio website showcasing  my diverse skillset in web development, with a collection of projects and work experiences.',
-    stack: ['Next.js', 'Tailwind CSS', 'Vercel'],
-    url: '',
-    image: '/Portfolio_img.png',
+      '2nd place in the Valmet and HSY challenge at Junction 2025. Multi-agent forecasting that schedules pumps in real time and can cut energy costs by up to 15%.',
+    part: 'most of the React dashboard, plus work on the FastAPI backend, the agents and the Docker setup.',
+    stack: ['FastAPI', 'React', 'Vite', 'Tailwind'],
+    url: 'https://github.com/alexha11/Junction-2025',
+  },
+  {
+    title: 'Nokia AgentOS',
+    label: 'Internal Nokia work',
+    description:
+      'Agent runtime with YAML configuration and MCP tooling, built on the OpenAI Agents SDK.',
+  },
+  {
+    title: 'AI4Code',
+    label: 'Internal Nokia work',
+    description:
+      'Agentic knowledge-transfer tool for telecom engineers, built by a 7-engineer global team.',
+  },
+  {
+    title: 'AI Vantage',
+    label: 'Internal Nokia work',
+    description: 'AI assistant for telecom knowledge and case handling.',
   },
   {
     title: 'Hackathon Junction Project',
     description:
       'Easily visualize and quickly generate simple 3D building models with basic inputs from 2D images.',
-    stack: ['React.js', 'Ant Design', 'Neural Networks', 'Spartial AI', 'Machine Learning', 'Python', '2D to 3D Conversion'],
+    stack: ['React.js', 'Ant Design', 'Neural Networks', 'Spatial AI', 'Machine Learning', 'Python', '2D to 3D Conversion'],
     url: 'https://hackathon-junction-projects.vercel.app',
     image: '/hackathon_project.png',
   },
+];
+
+export const education = [
   {
-    title: 'Country Project',
-    description:
-      'Getting some basic information of a country with ReactJS.',
-    stack: ['React.js', 'Rest-api', 'Render'],
-    url: 'https://github.com/VienThanh12/Country-Project',
-    image: '/Country_Project.png',
+    school: 'University of Helsinki',
+    degree: 'MSc Computer Science',
+    time: 'Sep 2025 - Dec 2026',
+    grade: '4.72/5',
+    note: 'Thesis written with Nokia, comparing Rust and C++',
+    thesis: 'Performance, Safety, and Engineering Trade-offs of Rust and C++ in Nokia RAN Control-Plane Systems',
   },
   {
-    title: 'Blog Project',
-    description:
-      'An online website where individuals regularly publish written content in the form of posts or articles.',
-    stack: ['React.js', 'NodeJS', 'Express.js', 'Mongoose', 'MongoDB'],
-    url: 'https://github.com/VienThanh12/Blog-Project',
-    image: '/Blog_Project.png',
+    school: 'Seinäjoki University of Applied Sciences (SeAMK)',
+    degree: 'B.Eng. Automation Engineering',
+    time: 'Sep 2022 - May 2025',
+    grade: '4.87/5',
+    note: 'Completed a year early',
   },
-  {
-    title: 'Phone Book Project',
-    description:
-      'A phonebook to save name and number of a person.',
-    stack: ['React.js', 'Node.js', 'Express.js', 'Mongoose', 'MongoDB'],
-    url: 'https://github.com/VienThanh12/Phone-Book-Project',
-    image: '/Phonebook_Project.png',
-  },
+];
+
+export const certificationsAndAwards: { title: string; detail: string }[] = [
+  { title: '2nd place, Valmet and HSY challenge', detail: 'Junction 2025' },
+  { title: 'Microsoft Certified: DevOps Engineer Expert', detail: '2025' },
+  { title: 'DevOps with Kubernetes', detail: 'University of Helsinki, 2026' },
+  { title: 'SeAMK Scholarship', detail: '2025' },
+  { title: 'Informatics olympiad medal', detail: 'Vietnam' },
 ];
