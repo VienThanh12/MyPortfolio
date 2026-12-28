@@ -121,7 +121,7 @@ export const education = [
     school: 'University of Helsinki',
     degree: 'MSc Computer Science',
     time: 'Sep 2025 - Dec 2026',
-    grade: '4.72/5',
+    grade: '5/5',
     note: 'Thesis written with Nokia, comparing Rust and C++',
     thesis: 'Performance, Safety, and Engineering Trade-offs of Rust and C++ in Nokia RAN Control-Plane Systems',
   },
